@@ -75,6 +75,9 @@
       const imc = peso.valueAsNumber / (metros * metros);
       resultado.textContent = `IMC: ${imc.toFixed(1)} kg/m²`;
     });
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
   </script>
 </body>
 </html>
