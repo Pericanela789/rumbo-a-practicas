@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMC · Rumbo a prácticas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 30rem;
+      padding: 2rem 1.25rem;
+      font: 1.1rem/1.5 system-ui, sans-serif;
+      color: #193d37;
+      background: #f6faf8;
+    }
+    h1 { line-height: 1.2; }
+    label, input, button, output { display: block; width: 100%; }
+    label { margin-top: 1rem; font-weight: 600; }
+    input, button {
+      margin-top: .35rem;
+      padding: .75rem;
+      font: inherit;
+      border: 1px solid #718780;
+      border-radius: .5rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      background: #205d50;
+      color: white;
+      cursor: pointer;
+    }
+    output { margin-top: 1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Rumbo a prácticas</p>
+    <h1>Calculadora de IMC</h1>
+    <form id="calculadora">
+      <label for="peso">Peso (kg)</label>
+      <input id="peso" type="number" inputmode="decimal"
+             min="0.01" step="any" placeholder="Ej. 60" required>
+
+      <label for="talla">Talla (cm)</label>
+      <input id="talla" type="number" inputmode="decimal"
+             min="0.01" step="any" placeholder="Ej. 165" required>
+
+      <button type="submit">Calcular IMC</button>
+      <output id="resultado" aria-live="polite"></output>
+    </form>
+  </main>
+
+  <script>
+    const formulario = document.querySelector("#calculadora");
+    const peso = document.querySelector("#peso");
+    const talla = document.querySelector("#talla");
+    const resultado = document.querySelector("#resultado");
+
+    formulario.addEventListener("input", () => {
+      resultado.textContent = "";
+    });
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      if (talla.valueAsNumber < 3) {
+        resultado.textContent =
+          "Revisa la unidad de talla. Para 1.65 m escribe 165 cm.";
+        talla.focus();
+        return;
+      }
+
+      const metros = talla.valueAsNumber / 100;
+      const imc = peso.valueAsNumber / (metros * metros);
+      resultado.textContent = `IMC: ${imc.toFixed(1)} kg/m²`;
+    });
+  </script>
+</body>
+</html>
